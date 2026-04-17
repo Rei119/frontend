@@ -151,7 +151,7 @@
 
 <script>
   const API = 'https://lionfish-app-nqlxp.ondigitalocean.app/gateway';
-  const FILE_API = 'https://lionfish-app-nqlxp.ondigitalocean.app/gateway';
+ const FILE_API = 'https://starfish-app-pcwf3.ondigitalocean.app';
   let token = localStorage.getItem('token') || '';
   let currentUser = localStorage.getItem('username') || '';
 
@@ -323,7 +323,7 @@
     const formData = new FormData();
     formData.append('file', file);
     try {
-      const res = await fetch(`https://lionfish-app-nqlxp.ondigitalocean.app/files/upload`, {
+      const res = await fetch(`https://starfish-app-pcwf3.ondigitalocean.app/files/upload`, {
         method: 'POST',
         headers: { 'Authorization': token },
         body: formData
