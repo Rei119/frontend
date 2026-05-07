@@ -330,14 +330,15 @@
       });
       const data = await res.json();
       if (data.url) {
-        const patchRes = await fetch(`${API}/users/${userId}/image?imageUrl=${encodeURIComponent(data.url)}`, {
+        const patchRes = await fetch(`https://sea-turtle-app-6yvq5.ondigitalocean.app/users/${userId}/image?imageUrl=${encodeURIComponent(data.url)}`, {
           method: 'PATCH',
           headers: { 'Authorization': token }
         });
         if (patchRes.ok) {
           showAlert('Image uploaded and profile updated!');
         } else {
-          showAlert('Image uploaded but failed to update profile', 'error');
+          const errData = await patchRes.text();
+          showAlert('Image uploaded but failed to update profile: ' + errData, 'error');
         }
       } else {
         showAlert(data.error || 'Upload failed', 'error');
